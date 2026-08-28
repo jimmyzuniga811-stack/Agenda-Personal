@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZ AGENDA PERSONAL |</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+   <nav class="navbar">
+
+    <a href="#inicio" class="logo">
+        <img src="IMG/WhatsApp Image 2026-08-28 at 4.41.31 PM.jpeg" alt="Logo AZ">
+    </a>
+
+    <ul class="nav-links">
+        <li><a href="#inicio">INICIO</a></li>
+        <li><a href="#agenda">AGENDA</a></li>
+        <li><a href="#registrar">REGISTRAR</a></li>
+        <li><a href="#informacion">INFORMACIÓN</a></li>
+    </ul>
+
+    <a href="#registrar" class="nav-button">
+        + Nueva
+    </a>
+
+    <!-- MODO OSCURO / CLARO -->
+    <button id="modoBtn" class="modo-btn" onclick="cambiarModo()">
+        🌙
+    </button>
+
+</nav>
+
+
+    <!-- INICIO -->
+    <section id="inicio" class="hero">
+
+        <div class="hero-content">
+
+            <span class="small-title">
+                ALEXANDER ZUNIGA  AGENDA PERSONAL
+            </span>
+
+            <h1>
+                Organiza tu tiempo.
+                <span>Alcanza tus metas.</span>
+            </h1>
+
+            <p>
+                Registra tus tareas, citas y actividades
+                de forma rápida, sencilla y organizada.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#registrar" class="btn">
+                    Registrar actividad
+                </a>
+
+                <a href="#agenda" class="btn-outline">
+                    Ver agenda
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- TARJETA DE EJEMPLO -->
+        <div class="hero-card">
+
+            <div class="card-header">
+                <span>HOY</span>
+                <strong id="fechaHoy"></strong>
+            </div>
+
+            <div class="mini-task">
+                <div class="task-icon blue">✓</div>
+
+                <div>
+                    <strong>Organizar tareas</strong>
+                    <small>Actividad personal</small>
+                </div>
+            </div>
+
+            <div class="mini-task">
+                <div class="task-icon green">●</div>
+
+                <div>
+                    <strong>Reunión</strong>
+                    <small>10:30 AM</small>
+                </div>
+            </div>
+
+            <div class="mini-task">
+                <div class="task-icon yellow">★</div>
+
+                <div>
+                    <strong>Proyecto importante</strong>
+                    <small>12:00 PM</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AGENDA -->
+    <section id="agenda" class="section">
+
+        <div class="section-title">
+
+            <span>PLANIFICACIÓN</span>
+
+            <h2>MI AGENDA</h2>
+
+            <p>
+                Consulta tus actividades por día, mes o año.
+            </p>
+
+        </div>
+
+
+        <!-- FILTROS -->
+        <div class="agenda-controls">
+
+            <button onclick="mostrarTodas()">
+                TODAS
+            </button>
+
+            <button onclick="mostrarDia()">
+                DIA
+            </button>
+
+            <button onclick="mostrarMes()">
+                MES
+            </button>
+
+            <button onclick="mostrarAno()">
+                AÑOS
+            </button>
+
+            <input
+                type="date"
+                id="fechaFiltro"
+                onchange="filtrarFecha()"
+            >
+
+        </div>
+
+
+        <!-- ESTADÍSTICAS -->
+        <div class="stats">
+
+            <div class="stat">
+                <span>📋</span>
+
+                <div>
+                    <strong id="totalTareas">0</strong>
+                    <small>TOTAL</small>
+                </div>
+            </div>
+
+
+            <div class="stat">
+                <span>📅</span>
+
+                <div>
+                    <strong id="totalCitas">0</strong>
+                    <small>CITAS</small>
+                </div>
+            </div>
+
+
+            <div class="stat">
+                <span>⭐</span>
+
+                <div>
+                    <strong id="totalImportantes">0</strong>
+                    <small>IMPORTANTES</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVIDADES -->
+        <div id="listaTareas" class="task-grid"></div>
+
+    </section>
+
+
+    <!-- REGISTRAR -->
+    <section id="registrar" class="register-section">
+
+        <div class="section-title">
+
+            <span>NUEVA ACTIVIDAD</span>
+
+            <h2>Registrar tarea o cita</h2>
+
+            <p>
+                Añade una nueva actividad a tu agenda.
+            </p>
+
+        </div>
+
+
+        <!-- FORMULARIO -->
+        <form id="formulario" class="formulario">
+
+            <!-- TÍTULO -->
+            <div class="campo">
+
+                <label for="titulo">
+                    TÍTULO
+                </label>
+
+                <input
+                    type="text"
+                    id="titulo"
+                    placeholder="Ej. Hacer el proyecto de informática"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DESCRIPCIÓN -->
+            <div class="campo">
+
+                <label for="descripcion">
+                    DESCRIPCIÓN
+                </label>
+
+                <textarea
+                    id="descripcion"
+                    placeholder="Escribe los detalles de la actividad..."
+                ></textarea>
+
+            </div>
+
+
+            <!-- FILA -->
+            <div class="form-row">
+
+                <!-- TIPO -->
+                <div class="campo">
+
+                    <label for="tipo">
+                        TIPO
+                    </label>
+
+                    <select id="tipo">
+
+                        <option value="tarea">
+                            📘 TAREA
+                        </option>
+
+                        <option value="cita">
+                            📅 CITA
+                        </option>
+
+                        <option value="importante">
+                            ⭐ IMPORTANTE
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- FECHA -->
+                <div class="campo">
+
+                    <label for="fecha">
+                        FECHA
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fecha"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- HORA -->
+                <div class="campo">
+
+                    <label for="hora">
+                        HORA
+                    </label>
+
+                    <input
+                        type="time"
+                        id="hora"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTÓN GUARDAR -->
+            <button
+                type="submit"
+                class="save-button"
+            >
+                ✓ GUARDAR ACTIVIDAD
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- INFORMACIÓN -->
+    <section id="informacion" class="info-section">
+
+        <div class="info-title">
+
+            <span>AZ AGENDA</span>
+
+            <h2>
+                Una forma sencilla de
+                organizar tu día.
+            </h2>
+
+        </div>
+
+
+        <div class="features">
+
+            <article>
+
+                <div class="feature-number">
+                    01
+                </div>
+
+                <h3>TAREAS</h3>
+
+                <p>
+                    Registra tus actividades pendientes
+                    y mantén todo organizado.
+                </p>
+
+            </article>
+
+
+            <article>
+
+                <div class="feature-number">
+                    02
+                </div>
+
+                <h3>CITAS</h3>
+
+                <p>
+                    Guarda reuniones, eventos y
+                    compromisos importantes.
+                </p>
+
+            </article>
+
+
+            <article>
+
+                <div class="feature-number">
+                    03
+                </div>
+
+                <h3>ORGANIZACIÓN</h3>
+
+                <p>
+                    Consulta tus actividades por
+                    día, mes y año.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a href="#inicio" class="footer-logo">
+
+            <img
+                src="IMG/WhatsApp Image 2026-08-28 at 4.41.31 PM.jpeg"
+                alt="Logo AZ"
+            >
+
+        </a>
+
+        <p>
+            © 2026 ALEXANDER ZUNIGA,  Agenda Personal. Todos los derechos reservados.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="#inicio">INICIO</a>
+            <a href="#agenda">AGENDA</a>
+            <a href="#registrar">REGISTRAR</a>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
